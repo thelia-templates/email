@@ -1,0 +1,33 @@
+{% extends "email-layout.html.twig" %}
+{# The layout sets company_name to the store name when it is displayed: the company of the request is kept under another name before that. #}
+{% set approval_company = company_name|default('') %}
+
+{# Open in browser #}
+{% block browser %}{% endblock %}
+
+{# No big image header #}
+{% block image_header %}{% endblock %}
+
+{# No pre-header #}
+{% block pre_header %}{% endblock %}
+
+{# Subject #}
+{% block email_subject %}{{ 'Reminder: order of %requester% expires on %date%'|trans({'%requester%': requester_name|default(''), '%date%': expires_at|default('')}, 'email', locale) }}{% endblock %}
+
+{# Title #}
+{% block email_title %}{% endblock %}
+
+{# Content #}
+{% block email_content %}
+    {{ 'Hello %name%,'|trans({'%name%': approver_name|default('')}, 'email', locale) }}<br /><br />
+    {{ 'The order of %requester% for %company% is still waiting for your approval.'|trans({'%requester%': requester_name|default(''), '%company%': approval_company|default('')}, 'email', locale) }}<br /><br />
+    <p style="font-size:16px"><strong>{{ 'The request expires on %date%. After that date it can no longer be approved and the order is not placed.'|trans({'%date%': expires_at|default('')}, 'email', locale) }}</strong></p>
+    {% if approval_url is defined and approval_url is not empty %}
+        <p><a href="{{ approval_url }}" style="color:#3c69c1;text-decoration:none" target="_blank">{{ 'Review this order'|trans({}, 'email', locale) }}</a></p>
+        {{ 'You will be asked to sign in, and you accept or reject the order from that page.'|trans({}, 'email', locale) }}<br /><br />
+    {% endif %}
+    {% include 'order_approval_summary.html.twig' %}
+    <br />
+    {{ 'Kind regards'|trans({}, 'email', locale) }},<br />
+    {{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}
+{% endblock %}

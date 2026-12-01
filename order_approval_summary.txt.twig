@@ -1,0 +1,38 @@
+{# Same content as the HTML summary. #}
+{% set summary = [] %}
+{% if company_name is defined and company_name is not empty %}
+{% set summary = summary|merge([('Company'|trans({}, 'email', locale)) ~ ' : ' ~ company_name]) %}
+{% endif %}
+{% if requester_name is defined and requester_name is not empty %}
+{% set summary = summary|merge([('Requested by'|trans({}, 'email', locale)) ~ ' : ' ~ requester_name ~ ((requester_email is defined and requester_email is not empty) ? ' (' ~ requester_email ~ ')' : '')]) %}
+{% endif %}
+{% if created_at is defined and created_at is not empty %}
+{% set summary = summary|merge([('Requested on'|trans({}, 'email', locale)) ~ ' : ' ~ created_at]) %}
+{% endif %}
+{% if expires_at is defined and expires_at is not empty %}
+{% set summary = summary|merge([('Expires on'|trans({}, 'email', locale)) ~ ' : ' ~ expires_at]) %}
+{% endif %}
+{{ summary|join("\n") }}
+{% if lines is defined and lines is not empty %}
+
+{{ 'Product'|trans({}, 'email', locale) }} :
+{% for line in lines %}
+- {{ line.title }}{% if line.product_ref is not empty %} ({{ line.product_ref }}){% endif %} x {{ line.quantity }} : {{ line.unit_price }} / {{ line.total }}
+{% endfor %}
+{% endif %}
+{% if total is defined and total is not empty %}
+
+{{ 'Order Total:'|trans({}, 'email', locale) }} {{ total }}
+{% endif %}
+{% if triggers is defined and triggers is not empty %}
+
+{{ 'Why this order needs an approval'|trans({}, 'email', locale) }} :
+{% for trigger in triggers %}
+- {{ trigger }}
+{% endfor %}
+{% endif %}
+{% if buyer_comment is defined and buyer_comment is not empty %}
+
+{{ 'Comment of the buyer'|trans({}, 'email', locale) }} :
+{{ buyer_comment }}
+{% endif %}
