@@ -12,7 +12,10 @@ Layouts (`default-html-layout.html.twig`, `default-text-layout.txt.twig`,
 extends a layout with Twig blocks, or is inserted into it through the
 `message_body` variable.
 
-Translations live in `I18n/`, under the `email` domain.
+The templates translate their messages in the `email` domain, read from
+`translations/email.<locale>.php`. `I18n/` is not read when an e-mail is rendered:
+a message translated only there is sent in English. The CI checks that every message
+the templates translate is in the `en_US` and `fr_FR` catalogues.
 
 ## Customization
 

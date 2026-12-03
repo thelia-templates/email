@@ -121,6 +121,12 @@ jobs:
         working-directory: thelia
         run: composer test:prepare
 
+      - name: Check that the catalogues hold every message the templates translate
+        # The templates read translations/email.<locale>.php only: a message whose translation
+        # went to I18n/ alone is sent in English. en_US and fr_FR are kept complete.
+        working-directory: thelia
+        run: php ../theme/.github/scripts/check-translation-keys.php .
+
       - name: Lint the theme templates
         working-directory: thelia
         run: php bin/console lint:twig --env=test --no-debug templates/email/default
