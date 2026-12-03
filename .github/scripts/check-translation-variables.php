@@ -14,8 +14,9 @@ declare(strict_types=1);
 
 /*
  * Every translation in translations/email.<locale>.php must keep the variables of its en_US
- * reference (`%name%`, `{name}`). A variable that is translated, misspelt or split (`% ref`) is
- * printed as is, and the e-mail goes out without the link, reference or address it should carry.
+ * reference (`%name%`, `{name}`), as many times as the reference uses them. A variable that is
+ * translated, misspelt or split (`% ref`) is printed as is, one that is dropped leaves a gap, and
+ * the e-mail goes out without the link, reference or address it should carry.
  *
  *     php .github/scripts/check-translation-variables.php
  *
@@ -32,7 +33,7 @@ const VARIABLE_PATTERN = '/%[A-Za-z_][A-Za-z0-9_]*%?|\{[A-Za-z_][A-Za-z0-9_]*\}/
 function variables(string $message): array
 {
     preg_match_all(VARIABLE_PATTERN, $message, $matches);
-    $variables = array_values(array_unique($matches[0]));
+    $variables = $matches[0];
     sort($variables);
 
     return $variables;
