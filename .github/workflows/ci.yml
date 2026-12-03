@@ -35,6 +35,11 @@ jobs:
         # shop loads at runtime.
         run: git ls-files -z '*.php' | xargs -0 -n1 -P4 php -l
 
+      - name: Check that every translation keeps the variables of its reference
+        # A variable translated or misspelt in one locale is printed as is: the
+        # e-mail goes out without its link, reference or address.
+        run: php .github/scripts/check-translation-variables.php
+
   theme:
     name: Theme in a Thelia checkout (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
