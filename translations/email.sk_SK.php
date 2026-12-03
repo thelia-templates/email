@@ -35,7 +35,7 @@ return [
     'Items ordered:' => 'Objednaný tovar:',
     'Items total : %amount%' => 'Položiek celkom: %amount%',
     'Kind regards' => 'S pozdravom',
-    'New order placed on %store_name% Nº %ref%' => 'Nová objednávka zadaná v %store_name% č % ref',
+    'New order placed on %store_name% Nº %ref%' => 'Nová objednávka zadaná v %store_name% č %ref%',
     'Order Number:' => 'Číslo objednávky:',
     'Order Total' => 'Objednávka celkom',
     'Order Total:' => 'Objednávka celkom:',
