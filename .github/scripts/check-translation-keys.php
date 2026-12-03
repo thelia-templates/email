@@ -37,7 +37,7 @@ $themeDirectory = dirname(__DIR__, 2);
 $theliaDirectory = $argv[1] ?? null;
 
 if (null === $theliaDirectory || !is_file($theliaDirectory.'/vendor/autoload.php')) {
-    fwrite(STDERR, "Usage: php .github/scripts/check-translation-keys.php <thelia-checkout>\n");
+    fwrite(\STDERR, "Usage: php .github/scripts/check-translation-keys.php <thelia-checkout>\n");
     exit(2);
 }
 
@@ -59,7 +59,7 @@ $usedIds = array_keys($usedMessages->all(DOMAIN));
 
 if ([] === $usedIds) {
     // An extraction that finds nothing would pass every check below.
-    fwrite(STDERR, sprintf("No message of the \"%s\" domain was extracted from %s.\n", DOMAIN, $themeDirectory));
+    fwrite(\STDERR, sprintf("No message of the \"%s\" domain was extracted from %s.\n", DOMAIN, $themeDirectory));
     exit(1);
 }
 
@@ -67,9 +67,12 @@ $missingCount = 0;
 
 foreach (COMPLETE_LOCALES as $locale) {
     $catalogue = require sprintf('%s/translations/%s.%s.php', $themeDirectory, DOMAIN, $locale);
+    // The extractor trims the messages it reads ('SIRET: ' becomes 'SIRET:'), the catalogue
+    // and the translator keep them as written.
+    $catalogueIds = array_flip(array_map(trim(...), array_keys($catalogue)));
 
     foreach ($usedIds as $id) {
-        if (!array_key_exists($id, $catalogue)) {
+        if (!isset($catalogueIds[$id])) {
             ++$missingCount;
             printf("%s: %s\n", $locale, $id);
         }
