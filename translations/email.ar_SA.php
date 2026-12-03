@@ -37,7 +37,7 @@ return [
     'View it in your browser' => 'قم بعرضها في المستعرض الخاص بك',
     'What You Purchased' => 'ماذا قد اشتريت',
     'You can change your password in your user account by opening the "Change my password" link under your personal information' => 'يمكنك تغيير كلمة المرور الخاصة بك في حساب المستخدم الخاص بك عن طريق فتح الرابط "تغيير كلمة المرور الخاصة بي" تحت المعلومات الشخصية الخاصة بك',
-    'Your order confirmation Nº %ref%' => 'رقم تأكيد أمر الطلب الخاص بك هو % ref',
+    'Your order confirmation Nº %ref%' => 'رقم تأكيد أمر الطلب الخاص بك هو %ref%',
     'Your password for %store%' => 'كلمة المرور للـ %store%',
     'Pre-order' => 'Pre-order',
     'Pre-order, restock expected on %date%' => 'Pre-order, restock expected on %date%',

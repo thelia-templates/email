@@ -57,7 +57,7 @@ return [
     'Paid With:' => 'Payé par : ',
     'Period: from %start% to %end%' => 'Période : du %start% au %end%',
     'Please <a href="%url%">click here</a> to create a new password.' => 'Merci de <a href="%url%">cliquer ici</a> pour créer un nouveau mot de passe.',
-    'Please click here to define a new password: %url% . You will be prompted to enter a new password.' => 'Merci de cliquer ici pour créer votre nouveau mot de passe.  Vous serez invité à indiquer ce nouveau mot de passe.',
+    'Please click here to define a new password: %url% . You will be prompted to enter a new password.' => 'Merci de cliquer ici pour créer votre nouveau mot de passe : %url% . Vous serez invité à indiquer ce nouveau mot de passe.',
     'Price in' => 'Prix en',
     'Purchase Date:' => 'Date d\'achat : ',
     'Quantity : %qty%' => 'Quantité : %qty%',
