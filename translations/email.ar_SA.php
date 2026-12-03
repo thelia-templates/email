@@ -17,7 +17,7 @@ return [
     'Delivery address:' => 'عنوان التوصيل:',
     'Delivery method:' => 'طريقة التسليم:',
     'Email not displaying correctly?' => 'البريد الإلكتروني لم يعرض بشكل صحيح؟',
-    'For any questions, or concerns, feel free to contact <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'لأي أسئلة أو مخاوف، لا تتردد في الاتصال <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank"> mail %</a>.',
+    'For any questions, or concerns, feel free to contact <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'لأي أسئلة أو مخاوف، لا تتردد في الاتصال <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
     'Here are the details of your purchase:' => 'وفيما يلي تفاصيل الشراء الخاصة بك:',
     'Kind regards' => 'مع أطيب تحياتي',
     'Order Number:' => 'رقم طلب الشراء:',
