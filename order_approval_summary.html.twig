@@ -1,0 +1,69 @@
+{# The request, as the three order approval mails show it. Every value is optional.
+   Prices come formatted from the core. Values typed by a customer stay escaped. #}
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="font-size:13px;line-height:2em">
+    {% if approval_company is defined and approval_company is not empty %}
+    <tr>
+        <td style="border-bottom:1px solid #000"><strong>{{ 'Company'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000">{{ approval_company }}</td>
+    </tr>
+    {% endif %}
+    {% if requester_name is defined and requester_name is not empty %}
+    <tr>
+        <td style="border-bottom:1px solid #000"><strong>{{ 'Requested by'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000">{{ requester_name }}{% if requester_email is defined and requester_email is not empty %} ({{ requester_email }}){% endif %}</td>
+    </tr>
+    {% endif %}
+    {% if created_at is defined and created_at is not empty %}
+    <tr>
+        <td style="border-bottom:1px solid #000"><strong>{{ 'Requested on'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000">{{ created_at }}</td>
+    </tr>
+    {% endif %}
+    {% if expires_at is defined and expires_at is not empty %}
+    <tr>
+        <td style="border-bottom:1px solid #000"><strong>{{ 'Expires on'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000">{{ expires_at }}</td>
+    </tr>
+    {% endif %}
+</table>
+
+{% if lines is defined and lines is not empty %}
+<br />
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="font-size:13px;line-height:1.6em">
+    <tr>
+        <td style="border-bottom:1px solid #000"><strong>{{ 'Product'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000"><strong>{{ 'Quantity'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000"><strong>{{ 'Unit price'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right" style="border-bottom:1px solid #000"><strong>{{ 'Total'|trans({}, 'email', locale) }}</strong></td>
+    </tr>
+    {% for line in lines %}
+    <tr>
+        <td style="border-bottom:1px solid #ddd">{{ line.title }}{% if line.product_ref is not empty %}<br /><span style="color:#777">{{ line.product_ref }}</span>{% endif %}</td>
+        <td align="right" style="border-bottom:1px solid #ddd">{{ line.quantity }}</td>
+        <td align="right" style="border-bottom:1px solid #ddd">{{ line.unit_price }}</td>
+        <td align="right" style="border-bottom:1px solid #ddd">{{ line.total }}</td>
+    </tr>
+    {% endfor %}
+    {% if total is defined and total is not empty %}
+    <tr>
+        <td colspan="3" align="right"><strong>{{ 'Order Total:'|trans({}, 'email', locale) }}</strong></td>
+        <td align="right"><strong>{{ total }}</strong></td>
+    </tr>
+    {% endif %}
+</table>
+{% elseif total is defined and total is not empty %}
+<p><strong>{{ 'Order Total:'|trans({}, 'email', locale) }}</strong> {{ total }}</p>
+{% endif %}
+
+{% if triggers is defined and triggers is not empty %}
+<p><strong>{{ 'Why this order needs an approval'|trans({}, 'email', locale) }}</strong></p>
+<ul>
+    {% for trigger in triggers %}
+    <li>{{ trigger }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% if buyer_comment is defined and buyer_comment is not empty %}
+<p><strong>{{ 'Comment of the buyer'|trans({}, 'email', locale) }}</strong><br />{{ buyer_comment|nl2br }}</p>
+{% endif %}

@@ -1,0 +1,65 @@
+{% extends "email-layout.html.twig" %}
+{# The layout sets company_name to the store name when it is displayed: the company of the request is kept under another name before that. #}
+{% set approval_company = company_name|default('') %}
+
+{# Open in browser #}
+{% block browser %}{% endblock %}
+
+{# No big image header #}
+{% block image_header %}{% endblock %}
+
+{# No pre-header #}
+{% block pre_header %}{% endblock %}
+
+{# Subject #}
+{% block email_subject %}{% if status|default('') == 'accepted' %}{{ 'Your order has been approved'|trans({}, 'email', locale) }}{% elseif status|default('') == 'rejected' %}{{ 'Your order has been rejected'|trans({}, 'email', locale) }}{% else %}{{ 'Your order request is closed'|trans({}, 'email', locale) }}{% endif %}{% endblock %}
+
+{# Title #}
+{% block email_title %}{% endblock %}
+
+{# Content #}
+{% block email_content %}
+    {{ 'Hello %name%,'|trans({'%name%': requester_name|default('')}, 'email', locale) }}<br /><br />
+    {# The last branch covers expired and cancelled, and any status added later. #}
+    {% if status|default('') == 'accepted' %}
+        {% if decided_by_shop|default(false) %}
+            {{ 'The shop has approved your order for %company%.'|trans({'%company%': approval_company|default('')}, 'email', locale) }}
+        {% elseif decided_by_name is defined and decided_by_name is not empty %}
+            {{ '%approver% has approved your order for %company%.'|trans({'%approver%': decided_by_name, '%company%': approval_company|default('')}, 'email', locale) }}
+        {% else %}
+            {{ 'Your order for %company% has been approved.'|trans({'%company%': approval_company|default('')}, 'email', locale) }}
+        {% endif %}
+        <br /><br />
+        {% if resume_url is defined and resume_url is not empty %}
+            {{ 'You can now resume the payment of your order.'|trans({}, 'email', locale) }}<br /><br />
+            <p><a href="{{ resume_url }}" style="color:#3c69c1;text-decoration:none" target="_blank">{{ 'Resume my payment'|trans({}, 'email', locale) }}</a></p>
+            {{ 'This link stops working %hours% hours after this email was sent.'|trans({'%hours%': resume_link_lifetime_hours|default(72)}, 'email', locale) }}<br /><br />
+        {% endif %}
+    {% elseif status|default('') == 'rejected' %}
+        {% if decided_by_shop|default(false) %}
+            {{ 'The shop has rejected your order for %company%.'|trans({'%company%': approval_company|default('')}, 'email', locale) }}
+        {% elseif decided_by_name is defined and decided_by_name is not empty %}
+            {{ '%approver% has rejected your order for %company%.'|trans({'%approver%': decided_by_name, '%company%': approval_company|default('')}, 'email', locale) }}
+        {% else %}
+            {{ 'Your order for %company% has been rejected.'|trans({'%company%': approval_company|default('')}, 'email', locale) }}
+        {% endif %}
+        <br /><br />
+        {% if reason is defined and reason is not empty %}
+            <strong>{{ 'Reason'|trans({}, 'email', locale) }}</strong><br />{{ reason|nl2br }}<br /><br />
+        {% endif %}
+    {% elseif status|default('') == 'expired' %}
+        {{ 'Nobody decided on your order for %company% before %date%: the request has expired and the order has not been placed.'|trans({'%company%': approval_company|default(''), '%date%': expires_at|default('')}, 'email', locale) }}<br /><br />
+    {% else %}
+        {{ 'Your order request for %company% has been closed by the shop and the order has not been placed.'|trans({'%company%': approval_company|default('')}, 'email', locale) }}<br /><br />
+        {% if reason is defined and reason is not empty %}
+            <strong>{{ 'Reason'|trans({}, 'email', locale) }}</strong><br />{{ reason|nl2br }}<br /><br />
+        {% endif %}
+    {% endif %}
+    {% if approval_url is defined and approval_url is not empty %}
+        <p><a href="{{ approval_url }}" style="color:#3c69c1;text-decoration:none" target="_blank">{{ 'View the request'|trans({}, 'email', locale) }}</a></p>
+    {% endif %}
+    {% include 'order_approval_summary.html.twig' %}
+    <br />
+    {{ 'Kind regards'|trans({}, 'email', locale) }},<br />
+    {{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}
+{% endblock %}
