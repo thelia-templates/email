@@ -35,6 +35,11 @@ jobs:
         # shop loads at runtime.
         run: git ls-files -z '*.php' | xargs -0 -n1 -P4 php -l
 
+      - name: Check that every translation keeps the variables of its reference
+        # A variable translated or misspelt in one locale is printed as is: the
+        # e-mail goes out without its link, reference or address.
+        run: php .github/scripts/check-translation-variables.php
+
   theme:
     name: Theme in a Thelia checkout (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
@@ -115,6 +120,12 @@ jobs:
         # The e-mail template in use is read from the database.
         working-directory: thelia
         run: composer test:prepare
+
+      - name: Check that the catalogues hold every message the templates translate
+        # The templates read translations/email.<locale>.php only: a message whose translation
+        # went to I18n/ alone is sent in English. en_US and fr_FR are kept complete.
+        working-directory: thelia
+        run: php ../theme/.github/scripts/check-translation-keys.php .
 
       - name: Lint the theme templates
         working-directory: thelia

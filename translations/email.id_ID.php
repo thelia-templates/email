@@ -23,7 +23,7 @@ return [
     'Delivery address:' => 'Alamat pengiriman:',
     'Delivery method:' => 'Metode pengiriman:',
     'Email not displaying correctly?' => 'Email tidak ditampilkan dengan benar?',
-    'For any questions, or concerns, feel free to contact <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Untuk pertanyaan, atau masala, silahkan kontak <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%kami%</a>.',
+    'For any questions, or concerns, feel free to contact <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Untuk pertanyaan, atau masala, silahkan kontak <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
     'Have a nice day.' => 'Semoga hari Anda menyenangkan.',
     'Hello' => 'Halo',
     'Hello,' => 'Hai,',
@@ -58,6 +58,8 @@ return [
     'A product is running low on stock.' => 'A product is running low on stock.',
     'Product : %product%' => 'Product : %product%',
     'Combination reference : %ref%' => 'Combination reference : %ref%',
+    'Sale unit' => 'Sale unit',
+    'Sale unit : %unit%' => 'Sale unit : %unit%',
     'Remaining stock : %qty%' => 'Remaining stock : %qty%',
     'Alert threshold : %qty%' => 'Alert threshold : %qty%',
 ];

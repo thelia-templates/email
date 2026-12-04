@@ -28,7 +28,7 @@ return [
     'Email not displaying correctly?' => 'No puedes ver correctamente el mail ?',
     'Export: %export%' => 'Exportación: %export%',
     'For any questions, feel free to contact us at %mail%.' => 'Para cualquier duda, puede escribirnos a %mail%.',
-    'For any questions, or concerns, feel free to contact <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Para cualquier problema o consulta, no dude en contactar <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank"> correo %</a>.',
+    'For any questions, or concerns, feel free to contact <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Para cualquier problema o consulta, no dude en contactar <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
     'Have a nice day.' => 'Que tengas un buen día.',
     'Hello' => 'Hola',
     'Hello,' => 'Hola,',
@@ -127,6 +127,8 @@ return [
     'A product is running low on stock.' => 'Un producto se está quedando sin stock.',
     'Product : %product%' => 'Producto : %product%',
     'Combination reference : %ref%' => 'Referencia de la combinación : %ref%',
+    'Sale unit' => 'Unidad de venta',
+    'Sale unit : %unit%' => 'Unidad de venta : %unit%',
     'Remaining stock : %qty%' => 'Stock restante : %qty%',
     'Alert threshold : %qty%' => 'Umbral de alerta : %qty%',
 ];

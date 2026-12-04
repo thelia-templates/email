@@ -127,6 +127,8 @@ return [
     'A product is running low on stock.' => 'Bei einem Produkt wird der Lagerbestand knapp.',
     'Product : %product%' => 'Produkt : %product%',
     'Combination reference : %ref%' => 'Referenz der Variante : %ref%',
+    'Sale unit' => 'Verkaufseinheit',
+    'Sale unit : %unit%' => 'Verkaufseinheit : %unit%',
     'Remaining stock : %qty%' => 'Verbleibender Bestand : %qty%',
     'Alert threshold : %qty%' => 'Warnschwelle : %qty%',
     'Company' => 'Unternehmen',
@@ -162,4 +164,9 @@ return [
     'Nobody decided on your order for %company% before %date%: the request has expired and the order has not been placed.' => 'Niemand hat vor dem %date% über Ihre Bestellung für %company% entschieden: Die Anfrage ist abgelaufen und die Bestellung wurde nicht aufgegeben.',
     'Your order request for %company% has been closed by the shop and the order has not been placed.' => 'Ihre Bestellanfrage für %company% wurde vom Shop abgeschlossen und die Bestellung wurde nicht aufgegeben.',
     'View the request' => 'Anfrage ansehen',
+    'Join %company% on %store%' => 'Treten Sie %company% auf %store% bei',
+    '%issuer% invites you to join %company% on %store%.' => '%issuer% lädt Sie ein, %company% auf %store% beizutreten.',
+    'Click the link below, or copy it in your browser address bar, to accept the invitation.' => 'Klicken Sie auf den folgenden Link oder kopieren Sie ihn in die Adressleiste Ihres Browsers, um die Einladung anzunehmen.',
+    'The invitation is for this address only, and stops working %days% days after this email was sent.' => 'Die Einladung gilt nur für diese Adresse und verfällt %days% Tage nach dem Versand dieser E-Mail.',
+    'If you were not expecting it, you can ignore this email.' => 'Wenn Sie diese E-Mail nicht erwartet haben, können Sie sie ignorieren.',
 ];

@@ -35,7 +35,7 @@ return [
     'Items ordered:' => 'Objednaný tovar:',
     'Items total : %amount%' => 'Položiek celkom: %amount%',
     'Kind regards' => 'S pozdravom',
-    'New order placed on %store_name% Nº %ref%' => 'Nová objednávka zadaná v %store_name% č % ref',
+    'New order placed on %store_name% Nº %ref%' => 'Nová objednávka zadaná v %store_name% č %ref%',
     'Order Number:' => 'Číslo objednávky:',
     'Order Total' => 'Objednávka celkom',
     'Order Total:' => 'Objednávka celkom:',
@@ -86,6 +86,8 @@ return [
     'A product is running low on stock.' => 'A product is running low on stock.',
     'Product : %product%' => 'Product : %product%',
     'Combination reference : %ref%' => 'Combination reference : %ref%',
+    'Sale unit' => 'Sale unit',
+    'Sale unit : %unit%' => 'Sale unit : %unit%',
     'Remaining stock : %qty%' => 'Remaining stock : %qty%',
     'Alert threshold : %qty%' => 'Alert threshold : %qty%',
 ];
