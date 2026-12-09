@@ -108,6 +108,7 @@ return [
     'Your password is <span style="font-family: courier, fixed; font-size: 120%">%pass%</span>' => 'Ваш пароль <span style="font-family: courier, fixed; font-size: 120%">%pass%</span>',
     'Your return %ref% has been settled and is now closed.' => 'Ваш возврат %ref% урегулирован и закрыт.',
     'Your return %ref% has expired and has been closed, as the items were not received. Please get in touch with us if you still wish to return them.' => 'Срок вашего возврата %ref% истёк, и он закрыт: товары не были получены. Свяжитесь с нами, если вы всё ещё хотите их вернуть.',
+    'Your return request %ref% was not processed in time and has been closed. Please get in touch with us if you still wish to return these items.' => 'Ваш запрос на возврат %ref% не был обработан вовремя и закрыт. Свяжитесь с нами, если вы всё ещё хотите вернуть эти товары.',
     'Your return request %ref% has been accepted. The items can now be sent back to us, and we will let you know as soon as we receive them.' => 'Ваша заявка на возврат %ref% принята. Теперь вы можете отправить нам товары; мы сообщим, как только получим их.',
     'Your return request %ref% has been refused.' => 'Ваша заявка на возврат %ref% отклонена.',
     'Your subscription to %store% newsletter' => 'Ваша подписка на рассылку новостей %store%',

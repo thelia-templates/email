@@ -98,6 +98,7 @@ return [
     'Your password is <span style="font-family: courier, fixed; font-size: 120%">%pass%</span>' => 'Ihr Passwort ist <span style="font-family: courier, fixed; font-size: 120%">%pass%</span> ',
     'Your return %ref% has been settled and is now closed.' => 'Ihre Rücksendung %ref% wurde abgeschlossen.',
     'Your return %ref% has expired and has been closed, as the items were not received. Please get in touch with us if you still wish to return them.' => 'Ihre Rücksendung %ref% ist abgelaufen und wurde geschlossen, da die Artikel nicht eingegangen sind. Bitte kontaktieren Sie uns, wenn Sie sie weiterhin zurücksenden möchten.',
+    'Your return request %ref% was not processed in time and has been closed. Please get in touch with us if you still wish to return these items.' => 'Ihre Rücksendeanfrage %ref% wurde nicht rechtzeitig bearbeitet und geschlossen. Bitte kontaktieren Sie uns, wenn Sie diese Artikel weiterhin zurücksenden möchten.',
     'Your return request %ref% has been accepted. The items can now be sent back to us, and we will let you know as soon as we receive them.' => 'Ihre Rücksendeanfrage %ref% wurde akzeptiert. Sie können uns die Artikel nun zurücksenden; wir melden uns, sobald sie bei uns eingetroffen sind.',
     'Your return request %ref% has been refused.' => 'Ihre Rücksendeanfrage %ref% wurde abgelehnt.',
     'Price in %currency% excl. tax' => 'Preis in %currency% ohne MwSt.',
