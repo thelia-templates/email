@@ -37,6 +37,8 @@
         {{ 'We have received the items of your return %ref%. It is being processed.'|trans({'%ref%': return_ref}, 'email', locale) }}
     {% elseif status_code == 'settled' %}
         {{ 'Your return %ref% has been settled and is now closed.'|trans({'%ref%': return_ref}, 'email', locale) }}
+    {% elseif status_code == 'expired' and previous_status_code|default(null) == 'requested' %}
+        {{ 'Your return request %ref% was not processed in time and has been closed. Please get in touch with us if you still wish to return these items.'|trans({'%ref%': return_ref}, 'email', locale) }}
     {% elseif status_code == 'expired' %}
         {{ 'Your return %ref% has expired and has been closed, as the items were not received. Please get in touch with us if you still wish to return them.'|trans({'%ref%': return_ref}, 'email', locale) }}
     {% else %}
