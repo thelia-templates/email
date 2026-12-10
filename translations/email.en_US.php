@@ -234,4 +234,9 @@ return [
     'Postage without tax' => 'Postage without tax',
     'Discount with tax' => 'Discount with tax',
     'Total with tax' => 'Total with tax',
+    'Your order %ref% is waiting for its payment' => 'Your order %ref% is waiting for its payment',
+    'Your order %ref% has not been paid yet, so we have not prepared it.' => 'Your order %ref% has not been paid yet, so we have not prepared it.',
+    'Complete the payment of my order' => 'Complete the payment of my order',
+    'Find my order in my account' => 'Find my order in my account',
+    'If you have paid it in the meantime, please ignore this message.' => 'If you have paid it in the meantime, please ignore this message.',
 ];

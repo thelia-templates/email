@@ -234,4 +234,9 @@ return [
     'Postage without tax' => 'Port HT',
     'Discount with tax' => 'Remise TTC',
     'Total with tax' => 'Total TTC',
+    'Your order %ref% is waiting for its payment' => 'Votre commande %ref% attend son paiement',
+    'Your order %ref% has not been paid yet, so we have not prepared it.' => 'Votre commande %ref% n\'est pas encore payée : nous ne l\'avons donc pas préparée.',
+    'Complete the payment of my order' => 'Finaliser le paiement de ma commande',
+    'Find my order in my account' => 'Retrouver ma commande dans mon compte',
+    'If you have paid it in the meantime, please ignore this message.' => 'Si vous l\'avez payée entre-temps, ne tenez pas compte de ce message.',
 ];
