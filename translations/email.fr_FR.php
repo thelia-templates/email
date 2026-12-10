@@ -277,4 +277,9 @@ return [
     'You will find it in your account, with its details and its status.' => 'Vous la retrouvez dans votre compte, avec son détail et son état.',
     'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Si vous n\'attendiez pas cette commande, écrivez-nous à <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
     'If you did not expect this order, contact us at %mail%.' => 'Si vous n\'attendiez pas cette commande, écrivez-nous à %mail%.',
+    'Your order %ref% is waiting for its payment' => 'Votre commande %ref% attend son paiement',
+    'Your order %ref% has not been paid yet, so we have not prepared it.' => 'Votre commande %ref% n\'est pas encore payée : nous ne l\'avons donc pas préparée.',
+    'Complete the payment of my order' => 'Finaliser le paiement de ma commande',
+    'Find my order in my account' => 'Retrouver ma commande dans mon compte',
+    'If you have paid it in the meantime, please ignore this message.' => 'Si vous l\'avez payée entre-temps, ne tenez pas compte de ce message.',
 ];

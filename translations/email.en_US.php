@@ -277,4 +277,9 @@ return [
     'You will find it in your account, with its details and its status.' => 'You will find it in your account, with its details and its status.',
     'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
     'If you did not expect this order, contact us at %mail%.' => 'If you did not expect this order, contact us at %mail%.',
+    'Your order %ref% is waiting for its payment' => 'Your order %ref% is waiting for its payment',
+    'Your order %ref% has not been paid yet, so we have not prepared it.' => 'Your order %ref% has not been paid yet, so we have not prepared it.',
+    'Complete the payment of my order' => 'Complete the payment of my order',
+    'Find my order in my account' => 'Find my order in my account',
+    'If you have paid it in the meantime, please ignore this message.' => 'If you have paid it in the meantime, please ignore this message.',
 ];
