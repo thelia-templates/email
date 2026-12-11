@@ -20,12 +20,18 @@
     {{ 'Hello,'|trans({}, 'email', locale) }}<br /><br />
 
     <p>
+        {% if has_period is not defined or has_period %}
         {{ 'Period: from %start% to %end%'|trans({'%start%': period_start, '%end%': period_end}, 'email', locale) }}<br />
+        {% endif %}
         {{ 'Export: %export%'|trans({'%export%': export_title}, 'email', locale) }}
     </p>
 
     {% if is_empty %}
-        <p>{{ 'Nothing to report for this period: no data, so no file is attached.'|trans({}, 'email', locale) }}</p>
+        {% if has_period is not defined or has_period %}
+            <p>{{ 'Nothing to report for this period: no data, so no file is attached.'|trans({}, 'email', locale) }}</p>
+        {% else %}
+            <p>{{ 'Nothing to report: no data, so no file is attached.'|trans({}, 'email', locale) }}</p>
+        {% endif %}
     {% else %}
         {% if summary is not empty %}
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;margin:0 0 16px 0">

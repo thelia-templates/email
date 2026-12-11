@@ -41,6 +41,7 @@ return [
     'Kind regards' => 'Mit freundlichen Grüßen',
     'New order placed on %store_name% Nº %ref%' => 'Eine neue Bestellung wurde bei %store_name% N° %ref% aufgegeben',
     'Nothing to report for this period: no data, so no file is attached.' => 'Für diesen Zeitraum gibt es nichts zu berichten: keine Daten, daher ist keine Datei angehängt.',
+    'Nothing to report: no data, so no file is attached.' => 'Nichts zu berichten: keine Daten, daher ist keine Datei angehängt.',
     'Order Number:' => 'Bestellungsnummer :',
     'Order Total' => 'Gesamtsumme',
     'Order Total:' => 'Gesamtsumme :',

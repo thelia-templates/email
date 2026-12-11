@@ -44,6 +44,7 @@ return [
     'Kind regards' => 'С наилучшими пожеланиями',
     'New order placed on %store_name% Nº %ref%' => 'Новый заказ в %store_name% номер %ref%',
     'Nothing to report for this period: no data, so no file is attached.' => 'За этот период нечего сообщить: данных нет, поэтому файл не прикреплён.',
+    'Nothing to report: no data, so no file is attached.' => 'Сообщать не о чем: данных нет, поэтому файл не приложен.',
     'Order Number:' => 'Номер заказа:',
     'Order Total' => 'Сумма заказа',
     'Order Total:' => 'Сумма заказа:',

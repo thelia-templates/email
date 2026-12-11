@@ -49,6 +49,7 @@ return [
     'Message for the recipient' => 'Message pour le destinataire',
     'New order placed on %store_name% Nº %ref%' => 'Nouvelle commande %ref% passée sur %store_name%',
     'Nothing to report for this period: no data, so no file is attached.' => 'Rien à signaler sur cette période : aucune donnée, donc aucun fichier n\'est joint.',
+    'Nothing to report: no data, so no file is attached.' => 'Rien à signaler : aucune donnée, donc aucun fichier joint.',
     'Order Number:' => 'Commande N° : ',
     'Order Total' => 'Total de la commande',
     'Order Total:' => 'Total de la commande : ',
