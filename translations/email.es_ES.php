@@ -41,6 +41,7 @@ return [
     'Kind regards' => 'Gracias',
     'New order placed on %store_name% Nº %ref%' => 'Nuevo pedido en %store_name% Nº %ref%',
     'Nothing to report for this period: no data, so no file is attached.' => 'Nada que informar en este periodo: no hay datos, por lo que no se adjunta ningún archivo.',
+    'Nothing to report: no data, so no file is attached.' => 'Nada que informar: no hay datos, por lo que no se adjunta ningún archivo.',
     'Order Number:' => 'Entraga numero',
     'Order Total' => 'Total de la entraga',
     'Order Total:' => 'Total de la entraga',
