@@ -1,0 +1,15 @@
+{{ 'Hello %name%,'|trans({'%name%': approver_name|default('')}, 'email', locale) }}
+
+{{ 'The order of %requester% for %company% is still waiting for your approval.'|trans({'%requester%': requester_name|default(''), '%company%': company_name|default('')}, 'email', locale) }}
+
+{{ 'The request expires on %date%. After that date it can no longer be approved and the order is not placed.'|trans({'%date%': expires_at|default('')}, 'email', locale)|upper }}
+
+{% if approval_url is defined and approval_url is not empty %}
+{{ 'Review this order'|trans({}, 'email', locale) }} : {{ approval_url }}
+{{ 'You will be asked to sign in, and you accept or reject the order from that page.'|trans({}, 'email', locale) }}
+
+{% endif %}
+{% include 'order_approval_summary.txt.twig' %}
+
+{{ 'Kind regards'|trans({}, 'email', locale) }},
+{{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}

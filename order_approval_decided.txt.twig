@@ -1,0 +1,47 @@
+{# Same branches as the HTML template. #}
+{% set status = status|default('') %}
+{% if status == 'accepted' %}
+{% if decided_by_shop|default(false) %}
+{% set outcome = 'The shop has approved your order for %company%.'|trans({'%company%': company_name|default('')}, 'email', locale) %}
+{% elseif decided_by_name is defined and decided_by_name is not empty %}
+{% set outcome = '%approver% has approved your order for %company%.'|trans({'%approver%': decided_by_name, '%company%': company_name|default('')}, 'email', locale) %}
+{% else %}
+{% set outcome = 'Your order for %company% has been approved.'|trans({'%company%': company_name|default('')}, 'email', locale) %}
+{% endif %}
+{% elseif status == 'rejected' %}
+{% if decided_by_shop|default(false) %}
+{% set outcome = 'The shop has rejected your order for %company%.'|trans({'%company%': company_name|default('')}, 'email', locale) %}
+{% elseif decided_by_name is defined and decided_by_name is not empty %}
+{% set outcome = '%approver% has rejected your order for %company%.'|trans({'%approver%': decided_by_name, '%company%': company_name|default('')}, 'email', locale) %}
+{% else %}
+{% set outcome = 'Your order for %company% has been rejected.'|trans({'%company%': company_name|default('')}, 'email', locale) %}
+{% endif %}
+{% elseif status == 'expired' %}
+{% set outcome = 'Nobody decided on your order for %company% before %date%: the request has expired and the order has not been placed.'|trans({'%company%': company_name|default(''), '%date%': expires_at|default('')}, 'email', locale) %}
+{% else %}
+{% set outcome = 'Your order request for %company% has been closed by the shop and the order has not been placed.'|trans({'%company%': company_name|default('')}, 'email', locale) %}
+{% endif %}
+{{ 'Hello %name%,'|trans({'%name%': requester_name|default('')}, 'email', locale) }}
+
+{{ outcome }}
+
+{% if status == 'accepted' and resume_url is defined and resume_url is not empty %}
+{{ 'You can now resume the payment of your order.'|trans({}, 'email', locale) }}
+
+{{ 'Resume my payment'|trans({}, 'email', locale) }} : {{ resume_url }}
+{{ 'This link stops working %hours% hours after this email was sent.'|trans({'%hours%': resume_link_lifetime_hours|default(72)}, 'email', locale) }}
+
+{% endif %}
+{% if status != 'accepted' and status != 'expired' and reason is defined and reason is not empty %}
+{{ 'Reason'|trans({}, 'email', locale) }} :
+{{ reason }}
+
+{% endif %}
+{% if approval_url is defined and approval_url is not empty %}
+{{ 'View the request'|trans({}, 'email', locale) }} : {{ approval_url }}
+
+{% endif %}
+{% include 'order_approval_summary.txt.twig' %}
+
+{{ 'Kind regards'|trans({}, 'email', locale) }},
+{{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}
