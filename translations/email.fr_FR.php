@@ -267,4 +267,7 @@ return [
     'Postage without tax' => 'Port HT',
     'Discount with tax' => 'Remise TTC',
     'Total with tax' => 'Total TTC',
+    'Purchase order %ref% from %store%' => 'Bon de commande %ref% de %store%',
+    'Please find attached our purchase order %ref%.' => 'Vous trouverez ci-joint notre bon de commande %ref%.',
+    'Number of lines: %count%' => 'Nombre de lignes : %count%',
 ];
