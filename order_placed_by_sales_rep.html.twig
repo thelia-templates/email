@@ -1,0 +1,44 @@
+{% extends "email-layout.html.twig" %}
+
+{# Open in browser #}
+{% block browser %}{% endblock %}
+
+{# No big image header #}
+{% block image_header %}{% endblock %}
+
+{# No pre-header #}
+{% block pre_header %}{% endblock %}
+
+{# Subject #}
+{% block email_subject %}{{ 'Order %ref% placed on your behalf'|trans({'%ref%': order_ref}, 'email', locale) }}{% endblock %}
+
+{# Title #}
+{% block email_title %}{% endblock %}
+
+{# Content #}
+{% block email_content %}
+    {{ 'Hello,'|trans({}, 'email', locale) }}<br /><br />
+
+    {# The core passes the name of the administrator who placed the order, empty when that
+       administrator has been deleted since. #}
+    {% if sales_rep_name is defined and sales_rep_name is not empty %}
+        {{ '%sales_rep% placed the order %ref% on your behalf.'|trans({'%sales_rep%': sales_rep_name, '%ref%': order_ref}, 'email', locale) }}
+    {% else %}
+        {{ 'A member of our team placed the order %ref% on your behalf.'|trans({'%ref%': order_ref}, 'email', locale) }}
+    {% endif %}
+    <br /><br />
+
+    {{ 'You will find it in your account, with its details and its status.'|trans({}, 'email', locale) }}<br /><br />
+
+    <p>
+        {{ 'Order Number:'|trans({}, 'email', locale) }} {{ order_ref }}<br />
+    </p>
+
+    <br />
+
+    <h2>{{ 'Support'|trans({}, 'email', locale) }}</h2>
+    {{ 'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.'|trans({'%mail%': config('store_email')}, 'email', locale)|raw }}<br /><br />
+
+    {{ 'Kind regards'|trans({}, 'email', locale) }},<br />
+    {{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}
+{% endblock %}

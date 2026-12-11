@@ -1,0 +1,16 @@
+{{ 'Hello,'|trans({}, 'email', locale) }}
+
+{% if sales_rep_name is defined and sales_rep_name is not empty -%}
+{{ '%sales_rep% placed the order %ref% on your behalf.'|trans({'%sales_rep%': sales_rep_name, '%ref%': order_ref}, 'email', locale) }}
+{% else -%}
+{{ 'A member of our team placed the order %ref% on your behalf.'|trans({'%ref%': order_ref}, 'email', locale) }}
+{% endif %}
+
+{{ 'You will find it in your account, with its details and its status.'|trans({}, 'email', locale) }}
+
+{{ 'Order Number:'|trans({}, 'email', locale) }} {{ order_ref }}
+
+{{ 'If you did not expect this order, contact us at %mail%.'|trans({'%mail%': config('store_email')}, 'email', locale) }}
+
+{{ 'Kind regards'|trans({}, 'email', locale) }},
+{{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}

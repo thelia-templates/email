@@ -271,4 +271,10 @@ return [
     'Purchase order %ref% from %store%' => 'Purchase order %ref% from %store%',
     'Please find attached our purchase order %ref%.' => 'Please find attached our purchase order %ref%.',
     'Number of lines: %count%' => 'Number of lines: %count%',
+    'Order %ref% placed on your behalf' => 'Order %ref% placed on your behalf',
+    '%sales_rep% placed the order %ref% on your behalf.' => '%sales_rep% placed the order %ref% on your behalf.',
+    'A member of our team placed the order %ref% on your behalf.' => 'A member of our team placed the order %ref% on your behalf.',
+    'You will find it in your account, with its details and its status.' => 'You will find it in your account, with its details and its status.',
+    'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
+    'If you did not expect this order, contact us at %mail%.' => 'If you did not expect this order, contact us at %mail%.',
 ];

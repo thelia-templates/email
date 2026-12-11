@@ -271,4 +271,10 @@ return [
     'Purchase order %ref% from %store%' => 'Bon de commande %ref% de %store%',
     'Please find attached our purchase order %ref%.' => 'Vous trouverez ci-joint notre bon de commande %ref%.',
     'Number of lines: %count%' => 'Nombre de lignes : %count%',
+    'Order %ref% placed on your behalf' => 'Commande %ref% passée en votre nom',
+    '%sales_rep% placed the order %ref% on your behalf.' => '%sales_rep% a passé la commande %ref% en votre nom.',
+    'A member of our team placed the order %ref% on your behalf.' => 'Un membre de notre équipe a passé la commande %ref% en votre nom.',
+    'You will find it in your account, with its details and its status.' => 'Vous la retrouvez dans votre compte, avec son détail et son état.',
+    'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Si vous n\'attendiez pas cette commande, écrivez-nous à <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
+    'If you did not expect this order, contact us at %mail%.' => 'Si vous n\'attendiez pas cette commande, écrivez-nous à %mail%.',
 ];
