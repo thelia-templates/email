@@ -116,6 +116,7 @@ return [
     'Your password is <span style="font-family: courier, fixed; font-size: 120%">%pass%</span>' => 'Votre mot de passe est <span style="font-family: courier, fixed; font-size: 120%">%pass%</span>',
     'Your return %ref% has been settled and is now closed.' => 'Votre retour %ref% a été réglé et est maintenant clôturé.',
     'Your return %ref% has expired and has been closed, as the items were not received. Please get in touch with us if you still wish to return them.' => 'Votre retour %ref% a expiré et a été clôturé : les articles ne nous sont pas parvenus. Contactez-nous si vous souhaitez toujours les renvoyer.',
+    'Your return request %ref% was not processed in time and has been closed. Please get in touch with us if you still wish to return these items.' => 'Votre demande de retour %ref% n\'a pas été traitée à temps et a été clôturée. Contactez-nous si vous souhaitez toujours renvoyer ces articles.',
     'Your return request %ref% has been accepted. The items can now be sent back to us, and we will let you know as soon as we receive them.' => 'Votre demande de retour %ref% a été acceptée. Vous pouvez nous renvoyer les articles ; nous vous préviendrons dès leur réception.',
     'Your return request %ref% has been refused.' => 'Votre demande de retour %ref% a été refusée.',
     'Your subscription to %store% newsletter' => 'Votre abonnement à la newletter %store%',
