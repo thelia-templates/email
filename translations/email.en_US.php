@@ -267,4 +267,7 @@ return [
     'Postage without tax' => 'Postage without tax',
     'Discount with tax' => 'Discount with tax',
     'Total with tax' => 'Total with tax',
+    'Purchase order %ref% from %store%' => 'Purchase order %ref% from %store%',
+    'Please find attached our purchase order %ref%.' => 'Please find attached our purchase order %ref%.',
+    'Number of lines: %count%' => 'Number of lines: %count%',
 ];

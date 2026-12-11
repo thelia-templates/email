@@ -200,4 +200,7 @@ return [
     'Postage without tax' => 'Versand ohne Steuer',
     'Discount with tax' => 'Rabatt inkl. Steuer',
     'Total with tax' => 'Summe inkl. Steuer',
+    'Purchase order %ref% from %store%' => 'Bestellung %ref% von %store%',
+    'Please find attached our purchase order %ref%.' => 'Anbei finden Sie unsere Bestellung %ref%.',
+    'Number of lines: %count%' => 'Anzahl der Positionen: %count%',
 ];
