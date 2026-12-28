@@ -283,4 +283,6 @@ return [
     'Complete the payment of my order' => 'Complete the payment of my order',
     'Find my order in my account' => 'Find my order in my account',
     'If you have paid it in the meantime, please ignore this message.' => 'If you have paid it in the meantime, please ignore this message.',
+    'Delivery' => 'Delivery',
+    'Gift wrapping' => 'Gift wrapping',
 ];

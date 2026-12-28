@@ -211,4 +211,6 @@ return [
     'You will find it in your account, with its details and its status.' => 'Sie finden sie in Ihrem Kundenkonto, mit allen Details und ihrem Status.',
     'If you did not expect this order, contact us at <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.' => 'Falls Sie diese Bestellung nicht erwartet haben, schreiben Sie uns an <a href="mailto:%mail%" style="color:#3c69c1;text-decoration:none" target="_blank">%mail%</a>.',
     'If you did not expect this order, contact us at %mail%.' => 'Falls Sie diese Bestellung nicht erwartet haben, schreiben Sie uns an %mail%.',
+    'Delivery' => 'Versand',
+    'Gift wrapping' => 'Geschenkverpackung',
 ];

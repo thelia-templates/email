@@ -283,4 +283,6 @@ return [
     'Complete the payment of my order' => 'Finaliser le paiement de ma commande',
     'Find my order in my account' => 'Retrouver ma commande dans mon compte',
     'If you have paid it in the meantime, please ignore this message.' => 'Si vous l\'avez payée entre-temps, ne tenez pas compte de ce message.',
+    'Delivery' => 'Livraison',
+    'Gift wrapping' => 'Emballage cadeau',
 ];
