@@ -98,7 +98,7 @@
                 {% if order.DISCOUNT > 0 %}
                     <tr>
                         <td align="right" style="text-align:right">{{ 'Discount excl. tax'|trans({}, 'email', locale) }}</td>
-                        <td align="right" style="text-align:right">{{ format_money(order.DISCOUNT_WITHOUT_TAX, order.CURRENCY) }} </td>
+                        <td align="right" style="text-align:right">- {{ format_money(order.DISCOUNT_WITHOUT_TAX, order.CURRENCY) }} </td>
                     </tr>
                     <tr>
                         <td align="right" style="text-align:right">{{ 'Items after discount excl. tax'|trans({}, 'email', locale) }}</td>
@@ -129,7 +129,7 @@
                 {% if order.DISCOUNT > 0 %}
                     <tr>
                         <td align="right" style="text-align:right">{{ 'Discount'|trans({}, 'email', locale) }}</td>
-                        <td align="right" style="text-align:right">{{ format_money(order.DISCOUNT, order.CURRENCY) }} </td>
+                        <td align="right" style="text-align:right">- {{ format_money(order.DISCOUNT, order.CURRENCY) }} </td>
                     </tr>
                     <tr>
                         <td align="right" style="text-align:right">{{ 'Total'|trans({}, 'email', locale) }}</td>

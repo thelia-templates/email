@@ -37,7 +37,7 @@
 {% if showUntaxed -%}
 {{ 'Items total excl. tax : %amount%'|trans({'%amount%': format_money(order.TOTAL_ITEMS_AMOUNT, order.CURRENCY)}, 'email', locale) }}
 {% if order.DISCOUNT > 0 -%}
-{{ 'Discount excl. tax : %amount%'|trans({'%amount%': format_money(order.DISCOUNT_WITHOUT_TAX, order.CURRENCY)}, 'email', locale) }}
+{{ 'Discount excl. tax : %amount%'|trans({'%amount%': '- ' ~ format_money(order.DISCOUNT_WITHOUT_TAX, order.CURRENCY)}, 'email', locale) }}
 {{ 'Items after discount excl. tax : %amount%'|trans({'%amount%': format_money(order.TOTAL_AMOUNT_AFTER_DISCOUNT, order.CURRENCY)}, 'email', locale) }}
 {% endif -%}
 {{ 'Shipping excl. tax : %amount%'|trans({'%amount%': format_money(order.POSTAGE_UNTAXED, order.CURRENCY)}, 'email', locale) }}
