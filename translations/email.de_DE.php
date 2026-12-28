@@ -213,4 +213,6 @@ return [
     'If you did not expect this order, contact us at %mail%.' => 'Falls Sie diese Bestellung nicht erwartet haben, schreiben Sie uns an %mail%.',
     'Delivery' => 'Versand',
     'Gift wrapping' => 'Geschenkverpackung',
+    'Discount : %amount%' => 'Rabatt : %amount%',
+    'Items after discount : %amount%' => 'Artikel nach Rabatt : %amount%',
 ];

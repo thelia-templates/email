@@ -133,4 +133,6 @@ return [
     'Sale unit : %unit%' => 'Unidad de venta : %unit%',
     'Remaining stock : %qty%' => 'Stock restante : %qty%',
     'Alert threshold : %qty%' => 'Umbral de alerta : %qty%',
+    'Discount : %amount%' => 'Descuento: %amount%',
+    'Items after discount : %amount%' => 'Artículos tras el descuento: %amount%',
 ];
