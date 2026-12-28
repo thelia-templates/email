@@ -385,7 +385,7 @@ body,#bodyTable{
                                                 <td class="headerContent" style="mso-table-lspace: 0pt;mso-table-rspace: 0pt;color: #202020;font-family: Helvetica;font-size: 20px;font-weight: bold;line-height: 100%;padding-top: 40px;padding-right: 0;padding-bottom: 20px;padding-left: 0;text-align: left;vertical-align: middle;border-collapse: collapse !important;">
                                                     {% set logo_url = media_url('logo') %}
                                                     {% if logo_url %}
-                                                        <img src="{{ logo_url }}" alt="{{ company_name }}" border="0" style="border: 0px none;border-color: ;border-style: none;border-width: 0px;margin: 0;padding: 0;line-height: 100%;outline: none;text-decoration: none;">
+                                                        <img src="{{ logo_url }}" alt="{{ company_name }}" border="0" style="max-width: 100%;height: auto;border: 0px none;border-color: ;border-style: none;border-width: 0px;margin: 0;padding: 0;line-height: 100%;outline: none;text-decoration: none;">
                                                     {% endif %}
                                                 </td>
                                             </tr>
@@ -420,8 +420,8 @@ body,#bodyTable{
                                                         <tr>
                                                             <td class="bodyContent" style="padding-bottom: 20px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;color: #505050;font-family: Helvetica;font-size: 16px;line-height: 150%;padding-top: 20px;text-align: left;border-collapse: collapse !important;">
                                                                 {% set banner_url = media_url('banner') %}
-                                                                {% if banner_url %}
-                                                                <img class="bodyImage" src="{{ banner_url }}" alt="" border="0" style="border: 0px none;border-color: ;border-style: none;border-width: 0px;margin: 0;padding: 0;line-height: 100%;outline: none;text-decoration: none;display: inline;max-width: 600px;">
+                                                                {% if banner_url and banner_url != media_url('logo') %}
+                                                                <img class="bodyImage" src="{{ banner_url }}" alt="{{ company_name }}" border="0" style="border: 0px none;border-color: ;border-style: none;border-width: 0px;margin: 0;padding: 0;line-height: 100%;outline: none;text-decoration: none;display: inline;max-width: 600px;">
                                                                 {% endif %}
                                                             </td>
                                                         </tr>
@@ -455,10 +455,11 @@ body,#bodyTable{
                                                     <strong>{{ 'Our mailing address is:'|trans({}, 'email', locale) }}</strong>
                                                     <br>
                                                     {{ config('store_address1') }} {{ config('store_address2') }} {{ config('store_address3') }}<br>
-                                                    {{ config('store_zipcode') }} {{ config('store_city') }},
+                                                    {% set footer_place = [(config('store_zipcode') ~ ' ' ~ config('store_city'))|trim] %}
                                                     {% if config('store_country') %}
-                                                        {% for row in loop('address.country.title', 'country', {id: config('store_country')}) %}, {{ row.TITLE }}{% endfor %}
+                                                        {% for row in loop('address.country.title', 'country', {id: config('store_country')}) %}{% set footer_place = footer_place|merge([row.TITLE]) %}{% endfor %}
                                                     {% endif %}
+                                                    {{ footer_place|filter(part => part)|join(', ') }}
                                                     <br>
                                                     <br>
                                                     <em>{{ 'Copyright'|trans({}, 'email', locale) }} &copy; {{ 'now'|date('Y') }} {{ company_name }}, {{ 'All rights reserved.'|trans({}, 'email', locale) }}</em>

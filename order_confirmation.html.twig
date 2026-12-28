@@ -181,7 +181,7 @@
         <b>{{ 'Our contact us at:'|trans({}, 'email', locale) }}</b> <br />
         {{ config('store_name') }}<br>
         {{ config('store_address1') }}<br />
-        {{ config('store_zipcode') }}, {{ config('store_city') }}<br />
+        {{ (config('store_zipcode') ~ ' ' ~ config('store_city'))|trim }}<br />
         {% if config('store_country') %}
             {% for co in loop('store_country', 'country', {id: config('store_country')}) %}
                 {{ co.TITLE }}
