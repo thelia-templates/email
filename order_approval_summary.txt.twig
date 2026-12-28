@@ -20,6 +20,20 @@
 - {{ line.title }}{% if line.product_ref is not empty %} ({{ line.product_ref }}){% endif %} x {{ line.quantity }} : {{ line.unit_price }} / {{ line.total }}
 {% endfor %}
 {% endif %}
+{% set charges = [] %}
+{% if discount is defined and discount is not empty %}
+{% set charges = charges|merge([('Discount'|trans({}, 'email', locale)) ~ ' : - ' ~ discount]) %}
+{% endif %}
+{% if postage is defined and postage is not empty %}
+{% set charges = charges|merge([('Delivery'|trans({}, 'email', locale)) ~ ' : ' ~ postage]) %}
+{% endif %}
+{% if gift_wrapping is defined and gift_wrapping is not empty %}
+{% set charges = charges|merge([('Gift wrapping'|trans({}, 'email', locale)) ~ ((gift_wrapping_title is defined and gift_wrapping_title is not empty) ? ' (' ~ gift_wrapping_title ~ ')' : '') ~ ' : ' ~ gift_wrapping]) %}
+{% endif %}
+{% if charges is not empty %}
+
+{{ charges|join("\n") }}
+{% endif %}
 {% if total is defined and total is not empty %}
 
 {{ 'Order Total:'|trans({}, 'email', locale) }} {{ total }}

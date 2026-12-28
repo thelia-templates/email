@@ -44,6 +44,24 @@
         <td align="right" style="border-bottom:1px solid #ddd">{{ line.total }}</td>
     </tr>
     {% endfor %}
+    {% if discount is defined and discount is not empty %}
+    <tr>
+        <td colspan="3" align="right">{{ 'Discount'|trans({}, 'email', locale) }}</td>
+        <td align="right">- {{ discount }}</td>
+    </tr>
+    {% endif %}
+    {% if postage is defined and postage is not empty %}
+    <tr>
+        <td colspan="3" align="right">{{ 'Delivery'|trans({}, 'email', locale) }}</td>
+        <td align="right">{{ postage }}</td>
+    </tr>
+    {% endif %}
+    {% if gift_wrapping is defined and gift_wrapping is not empty %}
+    <tr>
+        <td colspan="3" align="right">{{ 'Gift wrapping'|trans({}, 'email', locale) }}{% if gift_wrapping_title is defined and gift_wrapping_title is not empty %} ({{ gift_wrapping_title }}){% endif %}</td>
+        <td align="right">{{ gift_wrapping }}</td>
+    </tr>
+    {% endif %}
     {% if total is defined and total is not empty %}
     <tr>
         <td colspan="3" align="right"><strong>{{ 'Order Total:'|trans({}, 'email', locale) }}</strong></td>
