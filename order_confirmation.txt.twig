@@ -46,7 +46,11 @@
 {{ 'Tax : %amount%'|trans({'%amount%': format_money(order.TOTAL_TAX, order.CURRENCY)}, 'email', locale) }}
 {{ 'Total incl. tax to pay : %amount%'|trans({'%amount%': format_money(order.TOTAL_TAXED_AMOUNT, order.CURRENCY)}, 'email', locale) }}
 {% else -%}
-{{ 'Items total : %amount%'|trans({'%amount%': format_money(order.TOTAL_TAXED_AMOUNT_AFTER_DISCOUNT, order.CURRENCY)}, 'email', locale) }}
+{{ 'Items total : %amount%'|trans({'%amount%': format_money(order.TOTAL_TAXED_ITEMS_AMOUNT, order.CURRENCY)}, 'email', locale) }}
+{% if order.DISCOUNT > 0 -%}
+{{ 'Discount : %amount%'|trans({'%amount%': format_money(order.DISCOUNT, order.CURRENCY)}, 'email', locale) }}
+{{ 'Items after discount : %amount%'|trans({'%amount%': format_money(order.TOTAL_TAXED_AMOUNT_AFTER_DISCOUNT, order.CURRENCY)}, 'email', locale) }}
+{% endif -%}
 {{ 'Shipping    : %amount%'|trans({'%amount%': format_money(order.POSTAGE, order.CURRENCY)}, 'email', locale) }}
 {{ 'Total due   : %amount%'|trans({'%amount%': format_money(order.TOTAL_TAXED_AMOUNT, order.CURRENCY)}, 'email', locale) }}
 {% endif -%}

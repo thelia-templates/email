@@ -285,4 +285,6 @@ return [
     'If you have paid it in the meantime, please ignore this message.' => 'Si vous l\'avez payée entre-temps, ne tenez pas compte de ce message.',
     'Delivery' => 'Livraison',
     'Gift wrapping' => 'Emballage cadeau',
+    'Discount : %amount%' => 'Remise : %amount%',
+    'Items after discount : %amount%' => 'Articles après remise : %amount%',
 ];

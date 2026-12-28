@@ -58,4 +58,6 @@ return [
     'Sale unit : %unit%' => 'Unità di vendita : %unit%',
     'Remaining stock : %qty%' => 'Scorte rimanenti : %qty%',
     'Alert threshold : %qty%' => 'Soglia di allarme : %qty%',
+    'Discount : %amount%' => 'Sconto: %amount%',
+    'Items after discount : %amount%' => 'Articoli dopo lo sconto: %amount%',
 ];

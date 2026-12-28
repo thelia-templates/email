@@ -41,7 +41,7 @@ return [
     'Hello, a new order has been placed.' => 'Hello, a new order has been placed.',
     'Here are the details of your purchase:' => 'Here are the details of your purchase:',
     'Here is the details of your order %ref% placed on %date%' => 'Here is the details of your order %ref% placed on %date%',
-    'If you don\'t requested a new password, please ignore this message.' => 'If you don\'t requested a new password, please ignore this message.',
+    'If you don\'t requested a new password, please ignore this message.' => 'If you did not request a new password, please ignore this message.',
     'Item : %item%' => 'Item : %item%',
     'Items ordered:' => 'Items ordered:',
     'Items total : %amount%' => 'Items total : %amount%',
@@ -285,4 +285,6 @@ return [
     'If you have paid it in the meantime, please ignore this message.' => 'If you have paid it in the meantime, please ignore this message.',
     'Delivery' => 'Delivery',
     'Gift wrapping' => 'Gift wrapping',
+    'Discount : %amount%' => 'Discount : %amount%',
+    'Items after discount : %amount%' => 'Items after discount : %amount%',
 ];
