@@ -23,7 +23,7 @@
     {{ 'Hello,'|trans({}, 'email', locale) }}<br /><br />
     {{ '%issuer% invites you to join %company% on %store%.'|trans({'%issuer%': issuer_name|default(''), '%company%': invited_company, '%store%': config('store_name')}, 'email', locale) }}<br /><br />
     {{ 'Click the link below, or copy it in your browser address bar, to accept the invitation.'|trans({}, 'email', locale) }}<br /><br />
-    <a href="{{ invitation_url }}">{{ invitation_url }}</a><br /><br />
+    <a href="{{ invitation_url }}" style="word-break:break-all">{{ invitation_url }}</a><br /><br />
     {{ 'The invitation is for this address only, and stops working %days% days after this email was sent.'|trans({'%days%': lifetime_in_days|default(7)}, 'email', locale) }}<br /><br />
     {{ 'If you were not expecting it, you can ignore this email.'|trans({}, 'email', locale) }}<br /><br />
     {{ 'Kind regards'|trans({}, 'email', locale) }},<br />

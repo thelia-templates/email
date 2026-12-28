@@ -23,7 +23,7 @@
     {% if admin_quote_path %}
         {% set admin_quote_url = thelia_url(admin_quote_path) %}
         {{ 'Open the quote in the back office:'|trans({}, 'email', locale) }}<br />
-        <a href="{{ admin_quote_url }}">{{ admin_quote_url }}</a><br /><br />
+        <a href="{{ admin_quote_url }}" style="word-break:break-all">{{ admin_quote_url }}</a><br /><br />
     {% endif %}
     {{ 'Kind regards'|trans({}, 'email', locale) }},<br />
     {{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}

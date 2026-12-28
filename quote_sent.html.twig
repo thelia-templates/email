@@ -24,7 +24,7 @@
     {% if valid_until %}{{ 'The quote is valid until %date%.'|trans({'%date%': valid_until}, 'email', locale) }}<br /><br />{% endif %}
     {% set quote_url = thelia_url(quote_path ?? '/account') %}
     {{ 'Read the quote and answer it on your account:'|trans({}, 'email', locale) }}<br />
-    <a href="{{ quote_url }}">{{ quote_url }}</a><br /><br />
+    <a href="{{ quote_url }}" style="word-break:break-all">{{ quote_url }}</a><br /><br />
     {{ 'Kind regards'|trans({}, 'email', locale) }},<br />
     {{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}
 {% endblock %}

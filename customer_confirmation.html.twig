@@ -21,7 +21,7 @@
         <p>{{ 'Welcome to %store%,'|trans({'%store%': config('store_name')}, 'email', locale) }}</p>
         <p>{{ 'To complete your customer account creation, please confirm your email address by clicking the link below, or copying it in your browser address bar.'|trans({}, 'email', locale) }}</p>
         {% set confirm_url = thelia_url('/customer/confirm/%token', {token: customer.CONFIRMATION_TOKEN}) %}
-        <p><a href="{{ confirm_url }}">{{ confirm_url }}</a></p>
+        <p><a href="{{ confirm_url }}" style="word-break:break-all">{{ confirm_url }}</a></p>
         <p>
             {{ 'Kind regards'|trans({}, 'email', locale) }},<br>
             {{ 'The %store% team.'|trans({'%store%': config('store_name')}, 'email', locale) }}
