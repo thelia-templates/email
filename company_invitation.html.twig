@@ -1,4 +1,6 @@
 {% extends "email-layout.html.twig" %}
+{# The layout sets company_name to the store name when it is displayed: the company of the invitation is kept under another name before that. #}
+{% set invited_company = company_name|default('') %}
 
 {# Open in browser #}
 {% block browser %}{% endblock %}
@@ -10,7 +12,7 @@
 {% block pre_header %}{% endblock %}
 
 {# Subject #}
-{% block email_subject %}{{ 'Join %company% on %store%'|trans({'%company%': company_name|default(''), '%store%': config('store_name')}, 'email', locale) }}{% endblock %}
+{% block email_subject %}{{ 'Join %company% on %store%'|trans({'%company%': invited_company, '%store%': config('store_name')}, 'email', locale) }}{% endblock %}
 
 {# Title #}
 {% block email_title %}{% endblock %}
@@ -19,7 +21,7 @@
 {% block email_content %}
     {% set invitation_url = thelia_url('/account/company/invitation/%token', {token: token|default('')}) %}
     {{ 'Hello,'|trans({}, 'email', locale) }}<br /><br />
-    {{ '%issuer% invites you to join %company% on %store%.'|trans({'%issuer%': issuer_name|default(''), '%company%': company_name|default(''), '%store%': config('store_name')}, 'email', locale) }}<br /><br />
+    {{ '%issuer% invites you to join %company% on %store%.'|trans({'%issuer%': issuer_name|default(''), '%company%': invited_company, '%store%': config('store_name')}, 'email', locale) }}<br /><br />
     {{ 'Click the link below, or copy it in your browser address bar, to accept the invitation.'|trans({}, 'email', locale) }}<br /><br />
     <a href="{{ invitation_url }}">{{ invitation_url }}</a><br /><br />
     {{ 'The invitation is for this address only, and stops working %days% days after this email was sent.'|trans({'%days%': lifetime_in_days|default(7)}, 'email', locale) }}<br /><br />

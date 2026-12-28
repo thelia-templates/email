@@ -1,4 +1,6 @@
 {% extends "email-layout.html.twig" %}
+{# The layout sets company_name to the store name when it is displayed: the company of the buyer is kept under another name before that. #}
+{% set quote_company = company_name|default('') %}
 
 {# Open in browser #}
 {% block browser %}{% endblock %}
@@ -18,7 +20,7 @@
 {# Content #}
 {% block email_content %}
     {{ 'New quote request %ref% from %customer%.'|trans({'%ref%': quote_ref, '%customer%': customer_name}, 'email', locale) }}<br /><br />
-    {% if company_name %}{{ 'Company: '|trans({}, 'email', locale) }}{{ company_name }}<br />{% endif %}
+    {% if quote_company %}{{ 'Company: '|trans({}, 'email', locale) }}{{ quote_company }}<br />{% endif %}
     {{ 'Email: '|trans({}, 'email', locale) }}{{ customer_email }}<br />
     {% if needed_by %}{{ 'Needed by %date%.'|trans({'%date%': needed_by}, 'email', locale) }}<br />{% endif %}
     {% if coupon_dropped %}{{ 'The promo code of the cart was dropped.'|trans({}, 'email', locale) }}<br />{% endif %}
