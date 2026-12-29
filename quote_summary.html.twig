@@ -18,5 +18,7 @@
 <br />
 {{ 'Total of the lines without tax'|trans({}, 'email', locale) }} : {{ items_untaxed }}<br />
 {% if has_postage %}{{ 'Postage without tax'|trans({}, 'email', locale) }} : {{ postage_untaxed }}<br />{% endif %}
+{% if total_tax is defined %}{{ 'Total tax amount'|trans({}, 'email', locale) }} : {{ total_tax }}<br />{% endif %}
 {% if has_discount %}{{ 'Discount with tax'|trans({}, 'email', locale) }} : - {{ discount }}<br />{% endif %}
-<strong>{{ 'Total with tax'|trans({}, 'email', locale) }} : {{ total_taxed }}</strong><br /><br />
+<strong>{{ 'Total with tax'|trans({}, 'email', locale) }} : {{ total_taxed }}</strong><br />{% if has_discount and tax_due is defined %}
+{{ 'Of which tax'|trans({}, 'email', locale) }} : {{ tax_due }}<br />{% endif %}<br />
