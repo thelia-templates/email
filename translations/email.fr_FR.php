@@ -201,6 +201,7 @@ return [
     'Why this order needs an approval' => 'Pourquoi cette commande doit être validée',
     'Comment of the buyer' => 'Commentaire de l\'acheteur',
     'Reason' => 'Motif',
+    'Comment' => 'Commentaire',
     'Hello %name%,' => 'Bonjour %name%,',
     'Order of %requester% to approve for %company%' => 'Commande de %requester% à valider pour %company%',
     '%requester% asks for your approval before placing an order for %company%.' => '%requester% demande votre validation avant de passer une commande pour %company%.',

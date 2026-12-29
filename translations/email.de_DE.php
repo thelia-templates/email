@@ -142,6 +142,7 @@ return [
     'Why this order needs an approval' => 'Warum diese Bestellung freigegeben werden muss',
     'Comment of the buyer' => 'Kommentar des Käufers',
     'Reason' => 'Grund',
+    'Comment' => 'Kommentar',
     'Hello %name%,' => 'Hallo %name%,',
     'Order of %requester% to approve for %company%' => 'Bestellung von %requester% zur Freigabe für %company%',
     '%requester% asks for your approval before placing an order for %company%.' => '%requester% bittet um Ihre Freigabe, bevor eine Bestellung für %company% aufgegeben wird.',

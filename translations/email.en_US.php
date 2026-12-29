@@ -201,6 +201,7 @@ return [
     'Why this order needs an approval' => 'Why this order needs an approval',
     'Comment of the buyer' => 'Comment of the buyer',
     'Reason' => 'Reason',
+    'Comment' => 'Comment',
     'Hello %name%,' => 'Hello %name%,',
     'Order of %requester% to approve for %company%' => 'Order of %requester% to approve for %company%',
     '%requester% asks for your approval before placing an order for %company%.' => '%requester% asks for your approval before placing an order for %company%.',
