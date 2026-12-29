@@ -4,25 +4,25 @@
     {% if approval_company is defined and approval_company is not empty %}
     <tr>
         <td style="border-bottom:1px solid #000"><strong>{{ 'Company'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000">{{ approval_company }}</td>
+        <td align="right" style="border-bottom:1px solid #000;padding-left:12px">{{ approval_company }}</td>
     </tr>
     {% endif %}
     {% if requester_name is defined and requester_name is not empty %}
     <tr>
         <td style="border-bottom:1px solid #000"><strong>{{ 'Requested by'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000">{{ requester_name }}{% if requester_email is defined and requester_email is not empty %} ({{ requester_email }}){% endif %}</td>
+        <td align="right" style="border-bottom:1px solid #000;padding-left:12px">{{ requester_name }}{% if requester_email is defined and requester_email is not empty %} ({{ requester_email }}){% endif %}</td>
     </tr>
     {% endif %}
     {% if created_at is defined and created_at is not empty %}
     <tr>
         <td style="border-bottom:1px solid #000"><strong>{{ 'Requested on'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000">{{ created_at }}</td>
+        <td align="right" style="border-bottom:1px solid #000;padding-left:12px">{{ created_at }}</td>
     </tr>
     {% endif %}
     {% if expires_at is defined and expires_at is not empty %}
     <tr>
         <td style="border-bottom:1px solid #000"><strong>{{ 'Expires on'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000">{{ expires_at }}</td>
+        <td align="right" style="border-bottom:1px solid #000;padding-left:12px">{{ expires_at }}</td>
     </tr>
     {% endif %}
 </table>
@@ -32,40 +32,40 @@
 <table width="100%" border="0" cellpadding="0" cellspacing="0" style="font-size:13px;line-height:1.6em">
     <tr>
         <td style="border-bottom:1px solid #000"><strong>{{ 'Product'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000"><strong>{{ 'Quantity'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000"><strong>{{ 'Unit price'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right" style="border-bottom:1px solid #000"><strong>{{ 'Total'|trans({}, 'email', locale) }}</strong></td>
+        <td class="approval-figure" align="right" style="border-bottom:1px solid #000;padding-left:12px;white-space:nowrap"><strong>{{ 'Quantity'|trans({}, 'email', locale) }}</strong></td>
+        <td class="approval-figure" align="right" style="border-bottom:1px solid #000;padding-left:12px;white-space:nowrap"><strong>{{ 'Unit price'|trans({}, 'email', locale) }}</strong></td>
+        <td class="approval-figure" align="right" style="border-bottom:1px solid #000;padding-left:12px;white-space:nowrap"><strong>{{ 'Total'|trans({}, 'email', locale) }}</strong></td>
     </tr>
     {% for line in lines %}
     <tr>
         <td style="border-bottom:1px solid #ddd">{{ line.title }}{% if line.product_ref is not empty %}<br /><span style="color:#777">{{ line.product_ref }}</span>{% endif %}</td>
-        <td align="right" style="border-bottom:1px solid #ddd">{{ line.quantity }}</td>
-        <td align="right" style="border-bottom:1px solid #ddd">{{ line.unit_price }}</td>
-        <td align="right" style="border-bottom:1px solid #ddd">{{ line.total }}</td>
+        <td class="approval-figure" align="right" style="border-bottom:1px solid #ddd;padding-left:12px;white-space:nowrap">{{ line.quantity }}</td>
+        <td class="approval-figure" align="right" style="border-bottom:1px solid #ddd;padding-left:12px;white-space:nowrap">{{ line.unit_price }}</td>
+        <td class="approval-figure" align="right" style="border-bottom:1px solid #ddd;padding-left:12px;white-space:nowrap">{{ line.total }}</td>
     </tr>
     {% endfor %}
     {% if discount is defined and discount is not empty %}
     <tr>
         <td colspan="3" align="right">{{ 'Discount'|trans({}, 'email', locale) }}</td>
-        <td align="right">- {{ discount }}</td>
+        <td class="approval-figure" align="right" style="padding-left:12px;white-space:nowrap">- {{ discount }}</td>
     </tr>
     {% endif %}
     {% if postage is defined and postage is not empty %}
     <tr>
         <td colspan="3" align="right">{{ 'Delivery'|trans({}, 'email', locale) }}</td>
-        <td align="right">{{ postage }}</td>
+        <td class="approval-figure" align="right" style="padding-left:12px;white-space:nowrap">{{ postage }}</td>
     </tr>
     {% endif %}
     {% if gift_wrapping is defined and gift_wrapping is not empty %}
     <tr>
         <td colspan="3" align="right">{{ 'Gift wrapping'|trans({}, 'email', locale) }}{% if gift_wrapping_title is defined and gift_wrapping_title is not empty %} ({{ gift_wrapping_title }}){% endif %}</td>
-        <td align="right">{{ gift_wrapping }}</td>
+        <td class="approval-figure" align="right" style="padding-left:12px;white-space:nowrap">{{ gift_wrapping }}</td>
     </tr>
     {% endif %}
     {% if total is defined and total is not empty %}
     <tr>
         <td colspan="3" align="right"><strong>{{ 'Order Total:'|trans({}, 'email', locale) }}</strong></td>
-        <td align="right"><strong>{{ total }}</strong></td>
+        <td class="approval-figure" align="right" style="padding-left:12px;white-space:nowrap"><strong>{{ total }}</strong></td>
     </tr>
     {% endif %}
 </table>
