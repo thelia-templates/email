@@ -30,6 +30,9 @@
             {{ 'Your order for %company% has been approved.'|trans({'%company%': approval_company|default('')}, 'email', locale) }}
         {% endif %}
         <br /><br />
+        {% if reason is defined and reason is not empty %}
+            <strong>{{ 'Comment'|trans({}, 'email', locale) }}</strong><br />{{ reason|nl2br }}<br /><br />
+        {% endif %}
         {% if resume_url is defined and resume_url is not empty %}
             {{ 'You can now resume the payment of your order.'|trans({}, 'email', locale) }}<br /><br />
             <p><a href="{{ resume_url }}" style="color:#3c69c1;text-decoration:none" target="_blank">{{ 'Resume my payment'|trans({}, 'email', locale) }}</a></p>

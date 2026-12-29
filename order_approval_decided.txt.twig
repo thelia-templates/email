@@ -25,6 +25,11 @@
 
 {{ outcome }}
 
+{% if status == 'accepted' and reason is defined and reason is not empty %}
+{{ 'Comment'|trans({}, 'email', locale) }} :
+{{ reason }}
+
+{% endif %}
 {% if status == 'accepted' and resume_url is defined and resume_url is not empty %}
 {{ 'You can now resume the payment of your order.'|trans({}, 'email', locale) }}
 
