@@ -23,17 +23,36 @@
 
     {# The core passes each value only when it knows it: an order shipped without a
        tracking number, or by a carrier with no tracking page, still gets this mail. #}
+    {# An order sent in several parcels names each of them: the order itself only carries
+       the number of the first one. #}
+    {% set several = parcels is defined and parcels is not empty %}
     <p>
         {{ 'Order Number:'|trans({}, 'email', locale) }} {{ order_ref }}<br />
-        {% if carrier is defined and carrier is not empty %}
-            {{ 'Carrier:'|trans({}, 'email', locale) }} {{ carrier }}<br />
-        {% endif %}
-        {% if delivery_ref is defined and delivery_ref is not empty %}
-            {{ 'Tracking number:'|trans({}, 'email', locale) }} {{ delivery_ref }}<br />
+        {% if not several %}
+            {% if carrier is defined and carrier is not empty %}
+                {{ 'Carrier:'|trans({}, 'email', locale) }} {{ carrier }}<br />
+            {% endif %}
+            {% if delivery_ref is defined and delivery_ref is not empty %}
+                {{ 'Tracking number:'|trans({}, 'email', locale) }} {{ delivery_ref }}<br />
+            {% endif %}
         {% endif %}
     </p>
 
-    {% if tracking_url is defined and tracking_url is not empty %}
+    {% if several %}
+        {% for parcel in parcels %}
+            <p>
+                {% if parcel.carrier is not empty %}
+                    {{ 'Carrier:'|trans({}, 'email', locale) }} {{ parcel.carrier }}<br />
+                {% endif %}
+                {% if parcel.delivery_ref is not empty %}
+                    {{ 'Tracking number:'|trans({}, 'email', locale) }} {{ parcel.delivery_ref }}<br />
+                {% endif %}
+                {% if parcel.tracking_url is not empty %}
+                    <a href="{{ parcel.tracking_url }}" style="color:#3c69c1;text-decoration:none" target="_blank">{{ 'Track my parcel'|trans({}, 'email', locale) }}</a>
+                {% endif %}
+            </p>
+        {% endfor %}
+    {% elseif tracking_url is defined and tracking_url is not empty %}
         <p><a href="{{ tracking_url }}" style="color:#3c69c1;text-decoration:none" target="_blank">{{ 'Track my parcel'|trans({}, 'email', locale) }}</a></p>
     {% endif %}
 

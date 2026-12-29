@@ -3,6 +3,19 @@
 {{ 'Your order %ref% has been shipped and is on its way to you.'|trans({'%ref%': order_ref}, 'email', locale) }}
 
 {{ 'Order Number:'|trans({}, 'email', locale) }} {{ order_ref }}
+{% if parcels is defined and parcels is not empty -%}
+{% for parcel in parcels %}
+{% if parcel.carrier is not empty -%}
+{{ 'Carrier:'|trans({}, 'email', locale) }} {{ parcel.carrier }}
+{% endif -%}
+{% if parcel.delivery_ref is not empty -%}
+{{ 'Tracking number:'|trans({}, 'email', locale) }} {{ parcel.delivery_ref }}
+{% endif -%}
+{% if parcel.tracking_url is not empty -%}
+{{ 'Track your parcel at %url%'|trans({'%url%': parcel.tracking_url}, 'email', locale) }}
+{% endif -%}
+{% endfor %}
+{% else -%}
 {% if carrier is defined and carrier is not empty -%}
 {{ 'Carrier:'|trans({}, 'email', locale) }} {{ carrier }}
 {% endif -%}
@@ -11,6 +24,7 @@
 {% endif -%}
 {% if tracking_url is defined and tracking_url is not empty %}
 {{ 'Track your parcel at %url%'|trans({'%url%': tracking_url}, 'email', locale) }}
+{% endif %}
 {% endif %}
 
 {{ 'For any questions, feel free to contact us at %mail%.'|trans({'%mail%': config('store_email')}, 'email', locale) }}
